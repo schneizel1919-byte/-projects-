@@ -32,32 +32,28 @@ export const AuthProvider = ({ children }) => {
     const { data } = await api.post('/api/auth/login', { email, password });
     localStorage.setItem('token', data.token);
     setUser(data);
-    toast.success('Giriş başarılı.', {
-      style: { borderRadius: '0', background: '#111', color: '#fff', border: '1px solid #333' },
-      iconTheme: { primary: '#fff', secondary: '#111' }
-    });
+    toast.success('Giriş başarılı.');
   };
 
   const register = async (name, email, password) => {
     const { data } = await api.post('/api/auth/register', { name, email, password });
     localStorage.setItem('token', data.token);
     setUser(data);
-    toast.success('Kayıt başarılı.', {
-      style: { borderRadius: '0', background: '#111', color: '#fff', border: '1px solid #333' },
-      iconTheme: { primary: '#fff', secondary: '#111' }
-    });
+    toast.success('Kayıt başarılı.');
   };
 
   const logout = () => {
     localStorage.removeItem('token');
     setUser(null);
-    toast('Çıkış yapıldı.', {
-      style: { borderRadius: '0', background: '#111', color: '#fff', border: '1px solid #333' },
-    });
+    toast('Çıkış yapıldı.');
+  };
+
+  const updateUser = (updatedData) => {
+    setUser((prev) => (prev ? { ...prev, ...updatedData } : prev));
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

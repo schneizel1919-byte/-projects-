@@ -11,6 +11,10 @@ const trackSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Audio URL is required'],
     },
+    coverImageUrl: {
+      type: String,
+      default: '',
+    },
     duration: {
       type: Number, // Saniye cinsinden süre
       default: 0,

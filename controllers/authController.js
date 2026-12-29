@@ -26,6 +26,7 @@ const registerUser = async (req, res, next) => {
       email: user.email,
       role: user.role,
       profilePicture: user.profilePicture,
+      studioTheme: user.studioTheme || 'monochrome',
       token: generateToken(user._id),
     });
   } catch (error) {
@@ -53,6 +54,7 @@ const loginUser = async (req, res, next) => {
       email: user.email,
       role: user.role,
       profilePicture: user.profilePicture,
+      studioTheme: user.studioTheme || 'monochrome',
       token: generateToken(user._id),
     });
   } catch (error) {

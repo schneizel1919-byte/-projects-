@@ -6,7 +6,7 @@ const Project = require('../models/Project');
 // @access  Public
 const getTracksByProject = async (req, res, next) => {
   try {
-    const tracks = await Track.find({ project: req.params.projectId });
+    const tracks = await Track.find({ project: req.params.projectId }).populate('artist', 'name profilePicture');
     res.json(tracks);
   } catch (error) {
     next(error);
@@ -18,7 +18,9 @@ const getTracksByProject = async (req, res, next) => {
 // @access  Public
 const getTrackById = async (req, res, next) => {
   try {
-    const track = await Track.findById(req.params.id).populate('project', 'title');
+    const track = await Track.findById(req.params.id)
+      .populate('project', 'title')
+      .populate('artist', 'name profilePicture');
 
     if (!track) {
       return res.status(404).json({ message: 'Track not found' });
@@ -35,7 +37,7 @@ const getTrackById = async (req, res, next) => {
 // @access  Private
 const createTrack = async (req, res, next) => {
   try {
-    const { title, audioUrl, duration, projectId } = req.body;
+    const { title, audioUrl, coverImageUrl, duration, projectId } = req.body;
 
     let project = null;
     if (projectId) {
@@ -56,6 +58,7 @@ const createTrack = async (req, res, next) => {
     const track = await Track.create({
       title,
       audioUrl,
+      coverImageUrl: coverImageUrl || '',
       duration,
       project: projectId || null,
       artist: req.user._id, // Şarkının sahibi

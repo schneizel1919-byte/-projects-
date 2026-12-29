@@ -1,0 +1,863 @@
+/* ==========================================================================
+   PROFILE PAGE — SEAMLESS FULL-WIDTH ARTIST PROFILE WORKSTATION
+   ========================================================================== */
+
+/* Theme Accent Overrides (Stronger ambient glow on Profile) */
+.profile-fullscreen-container.theme-monochrome {
+  --accent-glow: rgba(255, 255, 255, 0.14);
+  --accent-border: rgba(255, 255, 255, 0.32);
+}
+
+.profile-fullscreen-container.theme-amber {
+  --accent-glow: rgba(245, 158, 11, 0.22);
+  --accent-border: rgba(245, 158, 11, 0.6);
+  --accent-badge-bg: rgba(245, 158, 11, 0.14);
+}
+
+.profile-fullscreen-container.theme-indigo {
+  --accent-glow: rgba(99, 102, 241, 0.24);
+  --accent-border: rgba(99, 102, 241, 0.6);
+  --accent-badge-bg: rgba(99, 102, 241, 0.14);
+}
+
+.profile-fullscreen-container.theme-acid {
+  --accent-glow: rgba(16, 185, 129, 0.24);
+  --accent-border: rgba(16, 185, 129, 0.6);
+  --accent-badge-bg: rgba(16, 185, 129, 0.14);
+}
+
+.profile-fullscreen-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #08090b;
+  position: relative;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Enlarged Ambient Glow & Grain Overrides for Profile */
+.profile-ambient-glow {
+  top: -160px;
+  width: 1600px;
+  height: 900px;
+  background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 75%);
+  transition: background 0.4s ease, width 0.4s ease, height 0.4s ease;
+  filter: blur(24px);
+}
+
+.profile-grain-overlay {
+  opacity: 0.32;
+}
+
+/* ----------------- TOP HUD NAVBAR (TRANSPARENT OVER BANNER) ----------------- */
+.profile-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+  z-index: 30;
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.85) 0%, rgba(8, 9, 11, 0.25) 60%, transparent 100%);
+  border-bottom: none;
+  box-sizing: border-box;
+}
+
+.profile-brand-logo {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.profile-brand-logo:hover {
+  opacity: 0.85;
+}
+
+.profile-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(8, 9, 11, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 14px;
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.profile-back-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+/* ----------------- 1. FULL-WIDTH HERO BANNER (ARCHIVAL MONOLITH) ----------------- */
+.profile-hero-banner-section {
+  width: 100%;
+  position: relative;
+  z-index: 4;
+}
+
+.profile-hero-banner {
+  width: 100%;
+  aspect-ratio: 16 / 5;
+  min-height: 340px;
+  background: linear-gradient(135deg, rgba(20, 22, 26, 0.95) 0%, rgba(12, 13, 16, 0.98) 100%);
+  background-size: cover;
+  background-position: center center;
+  position: relative;
+}
+
+.profile-banner-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 9, 11, 0.2) 0%, rgba(8, 9, 11, 0.05) 45%, rgba(8, 9, 11, 0.6) 82%, #08090b 100%),
+              radial-gradient(ellipse at center, transparent 50%, rgba(8, 9, 11, 0.45) 100%);
+}
+
+/* ----------------- 2. SEAMLESS EMBEDDED CONTENT STAGE ----------------- */
+.profile-content-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 40px 100px;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Persona Strip (Seamless Archival Specimen Layout) */
+.profile-persona-strip {
+  width: 100%;
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.profile-avatar-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: -65px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 10;
+}
+
+.profile-avatar-wrapper {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex-shrink: 0;
+}
+
+.profile-avatar-img {
+  width: 132px;
+  height: 132px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #111215;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+}
+
+.profile-avatar-img:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.98), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.profile-avatar-placeholder {
+  width: 132px;
+  height: 132px;
+  border-radius: 10px;
+  background: #111215;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.profile-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 8px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.profile-edit-btn:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.profile-identity-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-identity-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.profile-name-title {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.profile-location-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-family: 'JetBrains Mono', monospace;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.profile-bio-text {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 820px;
+  white-space: pre-wrap;
+}
+
+/* ----------------- 3. STUDIO GUESTBOOK & COMMENTS (SEAMLESS EMBEDDED) ----------------- */
+.profile-guestbook-section {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 36px;
+  margin-top: 12px;
+}
+
+.profile-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.profile-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.profile-comment-textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 14px 18px;
+  background: rgba(20, 21, 25, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.profile-comment-textarea:focus {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(20, 21, 25, 0.9);
+}
+
+.profile-comment-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.profile-comment-submit-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.profile-comment-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.profile-comment-submit-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.profile-comment-submit-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Comments List */
+.profile-comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.profile-comment-item {
+  display: flex;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.profile-comment-item:last-child {
+  border-bottom: none;
+}
+
+.profile-comment-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #18191c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.profile-comment-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-comment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-comment-author {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.profile-comment-author:hover {
+  text-decoration: underline;
+}
+
+.profile-comment-date {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.profile-comment-del-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s ease;
+}
+
+.profile-comment-del-btn:hover {
+  color: #ef4444;
+}
+
+.profile-comment-text {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.profile-no-comments {
+  padding: 32px 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 13px;
+}
+
+/* ----------------- STUDIO CONFIG // PROFILE EDIT MODAL (YEEZY x CHROME HEARTS BRUTALISM) ----------------- */
+.profile-edit-console {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 4px 0 8px;
+}
+
+.profile-edit-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding-bottom: 20px;
+}
+
+.profile-edit-section:last-of-type {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.profile-edit-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.profile-edit-section-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.profile-edit-section-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--accent-color);
+  background: var(--accent-badge-bg);
+  border: 1px solid var(--accent-border);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* 1. Hardware Theme Presets Grid */
+.profile-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.profile-theme-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.profile-theme-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.profile-theme-card.is-selected {
+  background: rgba(var(--accent-rgb), 0.08);
+  border-color: var(--accent-border);
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+.profile-theme-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+.profile-theme-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.profile-theme-dot.monochrome {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+.profile-theme-dot.amber {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+}
+.profile-theme-dot.indigo {
+  background: #818cf8;
+  box-shadow: 0 0 8px rgba(129, 140, 248, 0.8);
+}
+.profile-theme-dot.acid {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+}
+
+.profile-theme-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.5px;
+}
+
+.profile-theme-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.profile-theme-desc {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* 2. Media Dropzones (Avatar & Banner) */
+.profile-media-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 14px;
+}
+
+.profile-media-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-media-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-media-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #34d399;
+  font-weight: 600;
+}
+
+.profile-media-dropzone {
+  position: relative;
+  background: #060709;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.profile-media-dropzone:hover {
+  border-color: var(--accent-border);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.avatar-dropzone {
+  width: 140px;
+  height: 140px;
+  aspect-ratio: 1 / 1;
+}
+
+.banner-dropzone {
+  width: 100%;
+  height: 140px;
+}
+
+.profile-media-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-media-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  text-align: center;
+  padding: 12px;
+}
+
+.profile-media-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 9, 11, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.profile-media-dropzone:hover .profile-media-hover-overlay {
+  opacity: 1;
+}
+
+/* 3. Identity & Bio Input Fields */
+.profile-inputs-split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.profile-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-input-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.profile-label-with-counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-char-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.profile-studio-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 13px;
+  border-radius: 4px;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+.profile-studio-input:focus {
+  border-color: var(--accent-border);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 1px var(--accent-border), 0 0 14px var(--accent-glow);
+}
+
+.profile-studio-input::placeholder {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.profile-studio-textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 13px;
+  border-radius: 4px;
+  outline: none;
+  font-family: inherit;
+  resize: vertical;
+  line-height: 1.55;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+.profile-studio-textarea:focus {
+  border-color: var(--accent-border);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 1px var(--accent-border), 0 0 14px var(--accent-glow);
+}
+
+.profile-studio-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+/* 4. Modal Footer Actions */
+.profile-edit-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.profile-cancel-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.7);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 9px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.profile-cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.profile-submit-save-btn {
+  background: #ffffff;
+  color: #08090b;
+  border: 1px solid #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 9px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-submit-save-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.profile-submit-save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Modal Responsive */
+@media (max-width: 600px) {
+  .profile-media-grid {
+    grid-template-columns: 1fr;
+  }
+  .avatar-dropzone {
+    width: 100%;
+    height: 120px;
+  }
+  .profile-inputs-split-row {
+    grid-template-columns: 1fr;
+  }
+  .profile-theme-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

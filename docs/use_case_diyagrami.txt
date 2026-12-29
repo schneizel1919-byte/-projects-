@@ -1,0 +1,56 @@
+graph TD
+    %% Aktörler
+    subgraph AKTORLER ["AKTÖRLER"]
+        Artist["👤 Kayıtlı Sanatçı / Müzik Üreticisi (Ana Aktör)"]
+        Friend["👥 Alıcı Arkadaş / Dinleyici (İkincil Aktör)"]
+        Backend["⚙️ Spring Boot REST API (Sistem Aktörü)"]
+        AI["🤖 Yapay Zekâ Servisi (Harici Aktör)"]
+    end
+
+    %% Sistem Sınırı
+    subgraph SISTEM ["[projects] Mobil Uygulama Sistemi (Android & Spring Boot)"]
+        
+        %% Kimlik & Güvenlik
+        UC_Auth["UC-01: Kullanıcı Girişi ve Oturum Açma"]
+        UC_JWT["<<include>> JWT Kimlik Doğrulama"]
+
+        %% Kütüphane & Oynatıcı
+        UC_Upload["UC-02: Kayıpsız Ses Dosyası Yükleme (WAV/FLAC)"]
+        UC_Play["UC-03: Kütüphaneyi Yönetme ve Parça Dinleme"]
+        UC_LockScreen["<<extend>> Kilit Ekranı ve Arka Planda Oynatma (Media3)"]
+
+        %% Ritim & Müzik Teorisi
+        UC_Sequencer["UC-04: 16 Adımlı Step Sequencer ile Ritim Tasarımı"]
+        UC_Circle["<<extend>> Beşliler Çemberi ile Armoni Kılavuzu"]
+        UC_AI["<<extend>> Yapay Zekâ ile Ritim Matrisi Sentezi"]
+
+        %% Güvenli Paylaşım
+        UC_Share["UC-05: Süreli ve İmzalı Token ile Demo Paylaşma"]
+        UC_Validate["<<include>> HMAC-SHA256 Token Doğrulama"]
+        UC_ListenShare["UC-06: Paylaşılan Demoyu Güvenli Dinleme"]
+    end
+
+    %% İlişkiler: Sanatçı
+    Artist --> UC_Auth
+    Artist --> UC_Upload
+    Artist --> UC_Play
+    Artist --> UC_Sequencer
+    Artist --> UC_Share
+
+    %% İlişkiler: Arkadaş
+    Friend --> UC_ListenShare
+
+    %% <<include>> ve <<extend>> Bağlantıları
+    UC_Auth -.->|<<include>>| UC_JWT
+    UC_Upload -.->|<<include>>| UC_JWT
+    UC_Play -.->|<<extend>>| UC_LockScreen
+    UC_Sequencer -.->|<<extend>>| UC_Circle
+    UC_Sequencer -.->|<<extend>>| UC_AI
+    UC_Share -.->|<<include>>| UC_Validate
+    UC_ListenShare -.->|<<include>>| UC_Validate
+
+    %% Sistem Aktörleri Bağlantısı
+    UC_JWT --- Backend
+    UC_Upload --- Backend
+    UC_Validate --- Backend
+    UC_AI --- AI

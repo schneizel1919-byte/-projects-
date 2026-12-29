@@ -1,35 +1,78 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+/* ==========================================================================
+   ARCHIVAL STUDIO DESIGN SYSTEM (Yeezy x Chrome Hearts Industrial Brutalism)
+   ========================================================================== */
 
 :root {
-  --bg-color: #ffffff;
-  --text-color: #111111;
-  --gray-light: #f5f5f5;
-  --gray-border: #e0e0e0;
-  --accent: #000000;
+  --bg-color: #08090b;
+  --bg-surface: #0e0f13;
+  --bg-surface-elevated: #14161c;
+  --text-color: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.52);
+  --text-dim: rgba(255, 255, 255, 0.32);
+  --gray-border: rgba(255, 255, 255, 0.10);
+  --gray-border-subtle: rgba(255, 255, 255, 0.06);
+  --gray-border-strong: rgba(255, 255, 255, 0.28);
+  
+  /* Default Monochrome Accent */
+  --accent-color: #ffffff;
+  --accent-rgb: 255, 255, 255;
+  --accent-glow: rgba(255, 255, 255, 0.08);
+  --accent-border: rgba(255, 255, 255, 0.28);
+  --accent-badge-bg: rgba(255, 255, 255, 0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-color: #111111;
-    --text-color: #ffffff;
-    --gray-light: #222222;
-    --gray-border: #333333;
-    --accent: #ffffff;
-  }
+/* ----------------- THEME PRESETS ----------------- */
+.theme-monochrome, :root.theme-monochrome {
+  --accent-color: #ffffff;
+  --accent-rgb: 255, 255, 255;
+  --accent-glow: rgba(255, 255, 255, 0.09);
+  --accent-border: rgba(255, 255, 255, 0.28);
+  --accent-badge-bg: rgba(255, 255, 255, 0.08);
 }
 
+.theme-amber, :root.theme-amber {
+  --accent-color: #f59e0b;
+  --accent-rgb: 245, 158, 11;
+  --accent-glow: rgba(245, 158, 11, 0.18);
+  --accent-border: rgba(245, 158, 11, 0.55);
+  --accent-badge-bg: rgba(245, 158, 11, 0.12);
+}
+
+.theme-indigo, :root.theme-indigo {
+  --accent-color: #818cf8;
+  --accent-rgb: 129, 140, 248;
+  --accent-glow: rgba(99, 102, 241, 0.20);
+  --accent-border: rgba(99, 102, 241, 0.55);
+  --accent-badge-bg: rgba(99, 102, 241, 0.12);
+}
+
+.theme-acid, :root.theme-acid {
+  --accent-color: #34d399;
+  --accent-rgb: 52, 211, 153;
+  --accent-glow: rgba(16, 185, 129, 0.20);
+  --accent-border: rgba(16, 185, 129, 0.55);
+  --accent-badge-bg: rgba(16, 185, 129, 0.12);
+}
+
+/* ----------------- GLOBAL RESET & BASE ----------------- */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
-  font-family: 'Inter', sans-serif;
+html, body {
+  min-height: 100%;
   background-color: var(--bg-color);
   color: var(--text-color);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   line-height: 1.5;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
 }
 
 a {
@@ -42,74 +85,300 @@ button {
   font-family: inherit;
   border: none;
   background: none;
+  outline: none;
 }
 
+/* ----------------- GLOBAL 35MM FILM GRAIN, AMBIENT GLOW & HUD ----------------- */
+.studio-ambient-glow {
+  position: fixed;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1200px;
+  height: 600px;
+  background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.4s ease;
+}
+
+.studio-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.28;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.studio-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(14, 15, 17, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'JetBrains Mono', monospace;
+  z-index: 20;
+  box-sizing: border-box;
+}
+
+.studio-bottom-status {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: -0.02em;
+}
+
+.studio-bottom-clock {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 640px) {
+  .studio-bottom-bar {
+    padding: 0 20px;
+  }
+}
+
+/* ----------------- CONTAINER ----------------- */
 .container {
   width: 100%;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 36px;
+  box-sizing: border-box;
 }
 
-/* Minimalist Butonlar ve Girdiler */
+/* ----------------- BRUTALIST BUTTONS ----------------- */
 .btn-primary {
-  background-color: var(--accent);
-  color: var(--bg-color);
-  padding: 12px 24px;
-  font-weight: 500;
-  font-size: 14px;
-  border: 1px solid var(--accent);
-  transition: opacity 0.2s;
-  display: inline-block;
+  background-color: #ffffff;
+  color: #08090b;
+  padding: 9px 20px;
+  font-weight: 700;
+  font-size: 11.5px;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   text-align: center;
+  user-select: none;
 }
 
 .btn-primary:hover {
-  opacity: 0.8;
+  background-color: rgba(255, 255, 255, 0.88);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.18);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-accent {
+  background-color: var(--accent-color);
+  color: #08090b;
+  padding: 9px 20px;
+  font-weight: 700;
+  font-size: 11.5px;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-accent:hover {
+  opacity: 0.92;
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-1px);
 }
 
 .btn-outline {
-  background-color: transparent;
-  color: var(--text-color);
-  padding: 12px 24px;
-  font-weight: 500;
-  font-size: 14px;
-  border: 1px solid var(--gray-border);
-  transition: border-color 0.2s;
-  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.03);
+  color: #ffffff;
+  padding: 8px 18px;
+  font-weight: 600;
+  font-size: 11.5px;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   text-align: center;
+  user-select: none;
 }
 
 .btn-outline:hover {
-  border-color: var(--text-color);
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
 }
 
+.btn-outline:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-ghost:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.btn-danger:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+/* ----------------- INPUTS & FORMS ----------------- */
 .input-field {
   width: 100%;
-  padding: 14px;
-  background: var(--bg-color);
-  border: 1px solid var(--gray-border);
-  color: var(--text-color);
-  font-size: 14px;
+  padding: 11px 15px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 13px;
   outline: none;
   font-family: inherit;
+  border-radius: 4px;
   margin-bottom: 16px;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
 }
 
 .input-field:focus {
-  border-color: var(--accent);
+  border-color: var(--accent-border);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 0 1px var(--accent-border), 0 0 16px var(--accent-glow);
 }
 
-/* Yüklenme efekti (Minimalist Spinner) */
+.input-field::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 12.5px;
+}
+
+/* ----------------- BADGES & TELEMETRY ----------------- */
+.studio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--accent-badge-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-color);
+}
+
+.studio-badge-subtle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ----------------- MINIMALIST SPINNER ----------------- */
 .spinner {
-  width: 24px;
-  height: 24px;
-  border: 2px solid var(--gray-border);
-  border-top-color: var(--accent);
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--accent-color);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ----------------- CUSTOM SCROLLBAR ----------------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
 }

@@ -27,21 +27,7 @@ api.interceptors.response.use(
   (error) => {
     // Backend'den gelen özel hata mesajını al, yoksa genel bir mesaj göster
     const message = error.response?.data?.message || 'Bir hata oluştu.';
-    
-    // Minimalist, keskin hatlı siyah/beyaz toast tasarımı
-    toast.error(message, {
-      style: {
-        borderRadius: '0',
-        background: '#111',
-        color: '#fff',
-        border: '1px solid #333',
-        fontSize: '14px',
-      },
-      iconTheme: {
-        primary: '#fff',
-        secondary: '#111',
-      },
-    });
+    toast.error(message, { id: `api-error:${message}` });
 
     return Promise.reject(error);
   }

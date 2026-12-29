@@ -10,7 +10,10 @@ const getAllProjects = async (req, res, next) => {
     // Sadece giriş yapan kullanıcının kendi projelerini getir (Private Workspace)
     const projects = await Project.find({ artist: req.user._id })
       .populate('artist', 'name email profilePicture')
-      .populate('tracks', 'title audioUrl duration');
+      .populate({
+        path: 'tracks',
+        populate: { path: 'artist', select: 'name email profilePicture' }
+      });
     res.json(projects);
   } catch (error) {
     next(error);
@@ -24,7 +27,10 @@ const getProjectById = async (req, res, next) => {
   try {
     const project = await Project.findById(req.params.id)
       .populate('artist', 'name email profilePicture')
-      .populate('tracks');
+      .populate({
+        path: 'tracks',
+        populate: { path: 'artist', select: 'name email profilePicture' }
+      });
 
     if (!project) {
       return res.status(404).json({ message: 'Project not found' });
@@ -121,7 +127,10 @@ const getSharedProject = async (req, res, next) => {
   try {
     const project = await Project.findOne({ shareToken: req.params.token })
       .populate('artist', 'name profilePicture')
-      .populate('tracks');
+      .populate({
+        path: 'tracks',
+        populate: { path: 'artist', select: 'name profilePicture' }
+      });
 
     if (!project) {
       return res.status(404).json({ message: 'Shared project not found or token is invalid' });
@@ -145,7 +154,7 @@ const cloneProject = async (req, res, next) => {
 
     // Şarkıları klonla
     const clonedTracks = await Promise.all(
-      original.tracks.map(t => Track.create({ title: t.title, audioUrl: t.audioUrl, duration: t.duration, artist: req.user._id, project: null }))
+      original.tracks.map(t => Track.create({ title: t.title, audioUrl: t.audioUrl, coverImageUrl: t.coverImageUrl || '', duration: t.duration, artist: req.user._id, project: null }))
     );
 
     // Projeyi klonla

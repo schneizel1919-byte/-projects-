@@ -1,0 +1,42 @@
+graph TD
+    subgraph MOBIL ["1. MOBİL İSTEMCİ KATMANI (Android Native - Kotlin & Jetpack Compose)"]
+        UI["Jetpack Compose UI (Kütüphane, Mini-Player, 16-Step Grid)"]
+        VM["ViewModel & StateFlow (Reaktif Durum Yönetimi)"]
+        SP["Android SoundPool API (RAM'den Sıfır Gecikmeli Davul)"]
+        M3["Jetpack Media3 Foreground Servisi (Kayıpsız Arka Plan Akışı)"]
+        DS["Jetpack DataStore (Şifreli Token & Çevrimdışı Önbellek)"]
+        
+        UI --> VM
+        VM --> SP
+        VM --> M3
+        VM --> DS
+    end
+
+    subgraph AG ["AĞ VE PROTOKOL KATMANI"]
+        REST["HTTPS / REST API (Retrofit 2 & OkHttp + JWT Bearer Token)"]
+    end
+
+    subgraph BACKEND ["2. ARKA YÜZ KATMANI (Java 17 & Spring Boot 3.x REST API)"]
+        SEC["Spring Security & JWT Filter (Kimlik Doğrulama & Yetki)"]
+        CTRL["REST API Controllers (Auth, Parça, Klasör, Paylaşım)"]
+        MEDIA_SRV["Media Streaming Service (Kayıpsız Parça Akışı)"]
+        AI_SRV["AI Pattern Generator Service (16'lık JSON Ritim Üreteci)"]
+        
+        SEC --> CTRL
+        CTRL --> MEDIA_SRV
+        CTRL --> AI_SRV
+    end
+
+    subgraph STORAGE ["3. VERİTABANI VE BULUT DEPOLAMA"]
+        DB[("Veritabanı (PostgreSQL / MongoDB)")]
+        VAULT[("Bulut Medya Kasası (Kayıpsız WAV/FLAC Vault)")]
+        AI_API["Üretken Yapay Zekâ API (Sembolik Ritim Motoru)"]
+    end
+
+    VM --> REST
+    REST --> SEC
+    
+    CTRL --> DB
+    MEDIA_SRV --> VAULT
+    AI_SRV --> AI_API
+

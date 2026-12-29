@@ -4,7 +4,7 @@
 
 ---
 
-## 📸 Ekran Görüntüleri
+## Ekran Görüntüleri
 
 | Ana Sayfa (Kütüphane) | Proje Detay Sayfası |
 |---|---|
@@ -16,14 +16,14 @@
 
 ---
 
-## 🚀 Canlı Demo
+## Canlı Demo
 
 - **Frontend:** [https://projects-music.vercel.app](https://projects-music.vercel.app)
 - **Backend API:** [https://projects-backend.onrender.com](https://projects-backend.onrender.com)
 
 ---
 
-## 🛠️ Kullanılan Teknolojiler
+## Kullanılan Teknolojiler
 
 ### Frontend
 | Teknoloji | Sürüm | Açıklama |
@@ -54,19 +54,19 @@
 
 ---
 
-## ✨ Temel Özellikler
+## Temel Özellikler
 
-- 🔐 **JWT Tabanlı Güvenli Kimlik Doğrulama** — Bcrypt ile şifrelenmiş kullanıcı kayıt/giriş sistemi
-- 📁 **Proje (Klasör) Yönetimi** — Kapak resimli klasörler oluştur, içlerine şarkı ekle
-- 🎵 **Single (Tekli) Şarkı Yükleme** — Tek şarkılar otomatik olarak "Single Proje" yapısına dönüştürülür
-- 🔗 **Özel Link ile Paylaşım** — `crypto` modülü ile üretilen tahmin edilemez share token sayesinde yalnızca link sahipleri projeye ulaşır
-- 📥 **Kütüphaneye Ekleme (Klonlama)** — Link sahibi, projeyi tek tuşla kendi kütüphanesine kopyalayabilir
-- 📂 **Klasöre Taşıma** — Bir projedeki şarkıları başka bir projeye taşı, boşalan klasör otomatik silinir
-- ▶️ **Global Audio Player** — Spotify benzeri kesintisiz müzik çalar; sayfalar arası geçişte müzik durmaz
+- **JWT Tabanlı Güvenli Kimlik Doğrulama** — Bcrypt ile şifrelenmiş kullanıcı kayıt/giriş sistemi
+- **Proje (Klasör) Yönetimi** — Kapak resimli klasörler oluştur, içlerine şarkı ekle
+- **Single (Tekli) Şarkı Yükleme** — Tek şarkılar otomatik olarak "Single Proje" yapısına dönüştürülür
+- **Özel Link ile Paylaşım** — `crypto` modülü ile üretilen tahmin edilemez share token sayesinde yalnızca link sahipleri projeye ulaşır
+- **Kütüphaneye Ekleme (Klonlama)** — Link sahibi, projeyi tek tuşla kendi kütüphanesine kopyalayabilir
+- **Klasöre Taşıma** — Bir projedeki şarkıları başka bir projeye taşı, boşalan klasör otomatik silinir
+- **Global Audio Player** — Kesintisiz müzik çalar; sayfalar arası geçişte müzik durmaz
 
 ---
 
-## 📁 Proje Yapısı
+## Proje Yapısı
 
 ```
 ├── controllers/          # İş mantığı (Auth, Project, Track, User)
@@ -89,7 +89,7 @@
 
 ---
 
-## ⚙️ Kurulum ve Çalıştırma
+## Kurulum ve Çalıştırma
 
 ### Gereksinimler
 - Node.js v18 veya üzeri
@@ -146,7 +146,7 @@ Uygulama varsayılan olarak `http://localhost:5173` adresinde açılır.
 
 ---
 
-## 🔌 API Uçları (Endpoints)
+## API Uçları (Endpoints)
 
 | Yöntem | Endpoint | Açıklama | Yetki |
 |---|---|---|---|
@@ -166,16 +166,16 @@ Uygulama varsayılan olarak `http://localhost:5173` adresinde açılır.
 
 ---
 
-## 👨‍💻 Geliştirici
+## Geliştirici
 
 | | |
 |---|---|
 | **Ad Soyad** | — |
 | **Üniversite** | — |
-| **Ders** | Yazılım Mühendisliği Projesi |
+| **Ders** | BLG403 Mobil Uygulama Tasarımı ve Geliştirme |
 
 ---
 
-## 📄 Lisans
+## Lisans
 
 Bu proje eğitim amaçlı geliştirilmiştir.

@@ -38,8 +38,12 @@ app.use('/api/tracks', trackRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/guest', guestRoutes);
 
-// Uploads klasörünü tarayıcıya aç
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+// Uploads klasörünü tarayıcıya aç (CORS destekli Web Audio API için)
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'), {
+  setHeaders: (res) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  }
+}));
 
 // Kök sağlık kontrolü
 app.get('/', (req, res) => {

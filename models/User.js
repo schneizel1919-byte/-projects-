@@ -26,6 +26,29 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    bannerImageUrl: {
+      type: String,
+      default: '',
+    },
+    bio: {
+      type: String,
+      default: '',
+      maxlength: 500,
+    },
+    location: {
+      type: String,
+      default: '',
+    },
+    studioTheme: {
+      type: String,
+      enum: ['monochrome', 'amber', 'indigo', 'acid'],
+      default: 'monochrome',
+    },
+    featuredTrack: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Track',
+      default: null,
+    },
     role: {
       type: String,
       enum: ['user', 'admin', 'guest'],
