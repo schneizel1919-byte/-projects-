@@ -1,0 +1,290 @@
+/* ==========================================================================
+   ARCHITECTURAL OSCILLOSCOPE & SPLIT-MIRROR WAVEFORM SCRUBBER
+   Teenage Engineering TP-7 × Rick Owens Industrial Audio Hardware
+   ========================================================================== */
+
+/* Machined Tape-Window Oscilloscope Chassis (Fullscreen Player) */
+.oscilloscope-module {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--gray-border-strong);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.oscilloscope-ruler {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 14px;
+  border-bottom: 1px solid var(--gray-border-subtle);
+  background: var(--bg-color);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  color: var(--text-dim);
+  user-select: none;
+}
+
+.oscilloscope-tick {
+  width: 1px;
+  height: 5px;
+  background: var(--gray-border);
+}
+
+.oscilloscope-viewport {
+  padding: 12px 14px 10px;
+  background: var(--bg-surface);
+  position: relative;
+}
+
+.oscilloscope-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--gray-border);
+  background: var(--bg-color);
+}
+
+.oscilloscope-tel-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-right: 1px solid var(--gray-border-subtle);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.oscilloscope-tel-cell:last-child {
+  border-right: none;
+}
+
+.oscilloscope-tel-cell.is-center {
+  justify-content: center;
+}
+
+.oscilloscope-tel-cell.is-right {
+  justify-content: flex-end;
+}
+
+.oscilloscope-tel-label {
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: var(--text-dim);
+}
+
+.oscilloscope-tel-val {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.oscilloscope-tel-val.is-primary {
+  color: var(--text-pure);
+}
+
+/* ----------------- CORE SPLIT-MIRROR WAVEFORM ----------------- */
+.waveform-scrubber {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  user-select: none;
+  touch-action: none;
+  cursor: default;
+  box-sizing: border-box;
+}
+
+.waveform-scrubber.is-interactive {
+  cursor: pointer;
+}
+
+.waveform-horizon-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 68%;
+  height: 1px;
+  background: var(--gray-border-subtle);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.waveform-scrubber.is-miniPreview .waveform-horizon-line {
+  opacity: 0.45;
+}
+
+.waveform-bars-grid {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+.waveform-scrubber.is-compact .waveform-bars-grid,
+.waveform-scrubber.is-miniPreview .waveform-bars-grid {
+  gap: 1.5px;
+}
+
+.waveform-bar-col {
+  flex: 1;
+  min-width: 1px;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 68% 32%;
+  align-items: end;
+}
+
+.waveform-bar-top {
+  width: 100%;
+  align-self: end;
+  background: var(--gray-border-strong);
+  transition: background-color 0.08s ease;
+}
+
+.waveform-bar-reflect {
+  width: 100%;
+  align-self: start;
+  background: var(--gray-border);
+  opacity: 0.42;
+  transition: background-color 0.08s ease, opacity 0.08s ease;
+}
+
+.waveform-scrubber.is-miniPreview .waveform-bar-top {
+  background: var(--gray-border-strong);
+  opacity: 0.58;
+}
+
+.waveform-scrubber.is-miniPreview .waveform-bar-reflect {
+  opacity: 0.22;
+}
+
+.waveform-bar-col.is-played .waveform-bar-top {
+  background: var(--accent-color);
+  opacity: 1;
+}
+
+.waveform-bar-col.is-played .waveform-bar-reflect {
+  background: var(--accent-color);
+  opacity: 0.34;
+}
+
+.waveform-bar-col.is-preview .waveform-bar-top {
+  background: var(--text-pure);
+  opacity: 0.85;
+}
+
+.waveform-bar-col.is-preview .waveform-bar-reflect {
+  background: var(--text-pure);
+  opacity: 0.28;
+}
+
+.waveform-playhead {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1.5px;
+  background: var(--text-pure);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.waveform-hover-cursor {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: var(--accent-color);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.waveform-hover-time {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--invert-bg);
+  color: var(--invert-text);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 2px 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Studio Note Pins along bottom edge */
+.waveform-pins-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.waveform-pin-dot {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--bg-color);
+  background: var(--text-pure);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.waveform-pin-dot:hover,
+.waveform-pin-dot.is-open {
+  background: var(--accent-color);
+  transform: translateX(-50%) scale(1.35);
+  z-index: 12;
+}
+
+.waveform-pin-tooltip {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--gray-border-strong);
+  border-left: 2px solid var(--accent-color);
+  color: var(--text-pure);
+  padding: 6px 10px;
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.waveform-pin-time {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--accent-color);
+  letter-spacing: 0.1em;
+}
+
+.waveform-pin-text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--text-pure);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

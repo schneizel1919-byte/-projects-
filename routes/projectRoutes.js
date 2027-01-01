@@ -9,12 +9,14 @@ const {
   getSharedProject,
   cloneProject,
   moveProject,
+  reorderProjectTracks,
 } = require('../controllers/projectController');
 const { protect, adminOnly } = require('../middleware/authMiddleware');
 
 router.get('/shared/:token', getSharedProject);
 router.post('/shared/:token/clone', protect, cloneProject);
 router.post('/:id/move', protect, moveProject);
+router.put('/:id/reorder', protect, reorderProjectTracks);
 
 // GET  /api/projects        → Tüm projeler (Artık Private - Sadece kullanıcının kendi projeleri)
 // POST /api/projects        → Proje oluştur (Private)

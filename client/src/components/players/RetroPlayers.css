@@ -1,0 +1,1673 @@
+/* ==========================================================================
+   ICONIC FUNCTIONAL RETRO HARDWARE PLAYERS — PHOTOREALISTIC CSS CRAFT
+   1. iPod Classic   2. Sony Walkman   3. Y2K Discman   4. Sony MiniDisc
+   ========================================================================== */
+
+.retro-device-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  user-select: none;
+}
+
+.retro-finish-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--gray-border-strong);
+  background: var(--bg-surface);
+}
+
+.retro-finish-label {
+  padding: 6px 12px;
+  border-right: 1px solid var(--gray-border);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+}
+
+.retro-finish-btn {
+  padding: 6px 12px;
+  border: none;
+  border-right: 1px solid var(--gray-border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.retro-finish-btn:last-child {
+  border-right: none;
+}
+
+.retro-finish-btn:hover {
+  color: var(--text-pure);
+  background: var(--bg-hover);
+}
+
+.retro-finish-btn.is-active {
+  background: var(--invert-bg);
+  color: var(--invert-text);
+  font-weight: 700;
+}
+
+.retro-device-hint {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.retro-device-hint strong {
+  color: var(--text-pure);
+}
+
+.retro-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  cursor: pointer;
+}
+
+.retro-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  background: #f4f4f6;
+  border: 1px solid #0b0b0e;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   1. FUNCTIONAL iPOD CLASSIC (5th / 7th Gen)
+   ========================================================================== */
+.ipod-shell {
+  width: 288px;
+  padding: 22px 22px 26px;
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Classic Pearl White */
+.ipod-shell.is-classic {
+  background: linear-gradient(155deg, #ffffff 0%, #f1f2f5 58%, #dfe2e8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.45),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.14);
+}
+
+/* Jet Black */
+.ipod-shell.is-black,
+.ipod-shell.is-u2 {
+  background: linear-gradient(155deg, #27272c 0%, #151518 52%, #0c0c0f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 34px 75px rgba(0, 0, 0, 0.72),
+    inset 0 1px 2px rgba(255, 255, 255, 0.22),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* Raw Chrome Aluminum */
+.ipod-shell.is-chrome {
+  background: linear-gradient(135deg, #e5e7ec 0%, #b9bec7 38%, #eceef2 68%, #9ca2ad 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 34px 75px rgba(0, 0, 0, 0.55),
+    inset 0 2px 4px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.ipod-screen-bezel {
+  width: 100%;
+  padding: 5px;
+  border-radius: 10px;
+  background: #0a0b0e;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75);
+  box-sizing: border-box;
+}
+
+.ipod-lcd {
+  width: 100%;
+  height: 190px;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #9aa7b4;
+  color: #0b1624;
+  font-family: -apple-system, BlinkMacSystemFont, 'Space Grotesk', sans-serif;
+  transition: background-color 0.25s ease, filter 0.25s ease;
+}
+
+.ipod-lcd.is-lit {
+  background: linear-gradient(180deg, #d7e7f7 0%, #c0d7ee 100%);
+  box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.35);
+}
+
+.ipod-shell.is-u2 .ipod-lcd.is-lit,
+.ipod-shell.is-black .ipod-lcd.is-lit {
+  background: linear-gradient(180deg, #e7eef6 0%, #cedbe8 100%);
+}
+
+.ipod-lcd-topbar {
+  height: 24px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(160, 185, 210, 0.35) 100%);
+  border-bottom: 1px solid rgba(11, 22, 36, 0.24);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ipod-lcd-play-icon {
+  font-size: 9px;
+  color: #163a66;
+}
+
+.ipod-lcd-header-title {
+  letter-spacing: 0.04em;
+  font-size: 11px;
+}
+
+.ipod-lcd-battery {
+  width: 20px;
+  height: 10px;
+  border: 1.5px solid #163a66;
+  padding: 1px;
+  display: inline-flex;
+  align-items: stretch;
+  position: relative;
+}
+
+.ipod-lcd-battery::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 2px;
+  width: 2px;
+  height: 4px;
+  background: #163a66;
+}
+
+.ipod-lcd-battery-fill {
+  width: 78%;
+  background: #1b6b3a;
+}
+
+.ipod-lcd-body {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Now Playing LCD */
+.ipod-np-screen {
+  flex: 1;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ipod-np-meta-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #294564;
+  font-family: var(--font-mono);
+}
+
+.ipod-np-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ipod-np-art {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  background: #172230;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7c96b2;
+  font-size: 22px;
+}
+
+.ipod-np-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ipod-np-text {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ipod-np-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #09131f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ipod-np-artist {
+  font-size: 11px;
+  font-weight: 600;
+  color: #28415c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ipod-np-album {
+  font-size: 10px;
+  color: #496684;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ipod-np-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ipod-np-mode-hint {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #1c4a82;
+  text-align: center;
+}
+
+.ipod-np-bar-track {
+  height: 9px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(11, 22, 36, 0.35);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.ipod-np-bar-fill {
+  height: 100%;
+  background: linear-gradient(180deg, #4b96ef 0%, #1d64c2 100%);
+}
+
+.ipod-shell.is-u2 .ipod-np-bar-fill {
+  background: linear-gradient(180deg, #e0463c 0%, #aa1d14 100%);
+}
+
+.ipod-np-bar-fill.is-scrub {
+  background: linear-gradient(180deg, #1b2838 0%, #09121e 100%);
+}
+
+.ipod-np-times {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #1b324b;
+}
+
+/* iPod Menu & Queue LCD List */
+.ipod-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.ipod-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0b1624;
+  cursor: pointer;
+}
+
+.ipod-menu-item.is-selected {
+  background: linear-gradient(180deg, #3272c7 0%, #17468c 100%);
+  color: #ffffff;
+}
+
+.ipod-shell.is-u2 .ipod-menu-item.is-selected {
+  background: linear-gradient(180deg, #cc3027 0%, #921811 100%);
+}
+
+.ipod-queue-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 8px;
+}
+
+.ipod-menu-chevron {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.ipod-menu-empty {
+  padding: 28px 10px;
+  text-align: center;
+  font-size: 11px;
+  color: #46617d;
+}
+
+/* Authentic Click Wheel */
+.ipod-click-wheel {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #e7e9ee 0%, #cfd3db 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.14),
+    0 2px 8px rgba(0, 0, 0, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ipod-click-wheel:active {
+  cursor: grabbing;
+}
+
+.ipod-shell.is-black .ipod-click-wheel {
+  background: linear-gradient(160deg, #2e2e34 0%, #1b1b20 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.12),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.ipod-shell.is-u2 .ipod-click-wheel {
+  background: linear-gradient(160deg, #d83127 0%, #9f1810 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(255, 180, 175, 0.35),
+    inset 0 -3px 7px rgba(0, 0, 0, 0.45);
+}
+
+.ipod-wheel-hit {
+  position: absolute;
+  border: none;
+  background: transparent;
+  color: #5b606b;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  padding: 10px 14px;
+  transition: opacity 0.1s ease, transform 0.08s ease;
+}
+
+.ipod-wheel-hit:active {
+  transform: scale(0.9);
+}
+
+.ipod-shell.is-black .ipod-wheel-hit,
+.ipod-shell.is-u2 .ipod-wheel-hit {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ipod-wheel-hit.is-top { top: 8px; left: 50%; transform: translateX(-50%); }
+.ipod-wheel-hit.is-bottom { bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 12px; }
+.ipod-wheel-hit.is-left { left: 6px; top: 50%; transform: translateY(-50%); font-size: 12px; }
+.ipod-wheel-hit.is-right { right: 6px; top: 50%; transform: translateY(-50%); font-size: 12px; }
+
+.ipod-center-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: linear-gradient(155deg, #ffffff 0%, #e4e6eb 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    0 2px 6px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.ipod-center-btn:active {
+  transform: scale(0.95);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.ipod-shell.is-black .ipod-center-btn,
+.ipod-shell.is-u2 .ipod-center-btn {
+  background: linear-gradient(155deg, #242429 0%, #101014 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   2. FUNCTIONAL SONY WALKMAN CASSETTE DECK
+   ========================================================================== */
+.walkman-chassis {
+  width: 470px;
+  max-width: 92vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.walkman-top-keys {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.walkman-mech-key {
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: none;
+  background: linear-gradient(180deg, #3a3a42 0%, #232329 100%);
+  color: #e4e4ec;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform 0.12s ease, background 0.12s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.walkman-mech-key small {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.16em;
+  opacity: 0.78;
+}
+
+.walkman-mech-key:active,
+.walkman-mech-key.is-depressed {
+  transform: translateY(6px);
+  background: linear-gradient(180deg, #1b1b20 0%, #121216 100%);
+}
+
+.walkman-mech-key.is-play-key.is-depressed {
+  border-top: 2px solid var(--accent-color);
+  color: var(--accent-color);
+}
+
+.walkman-chassis.is-silver .walkman-mech-key {
+  background: linear-gradient(180deg, #d7dae0 0%, #a5aab4 100%);
+  color: #16181d;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.walkman-body {
+  position: relative;
+  z-index: 2;
+  padding: 20px 22px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(160deg, #1e1e24 0%, #121216 55%, #0c0c0f 100%);
+  box-shadow:
+    0 32px 72px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.walkman-chassis.is-silver .walkman-body {
+  background: linear-gradient(145deg, #d9dce2 0%, #b5bac4 48%, #9aa0ac 100%);
+  color: #111318;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.walkman-chassis.is-tps .walkman-body {
+  background: linear-gradient(155deg, #274a78 0%, #193154 55%, #12233d 100%);
+  border-color: rgba(160, 200, 255, 0.25);
+}
+
+.walkman-brand-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.walkman-chassis.is-silver .walkman-brand-strip {
+  border-bottom-color: rgba(0, 0, 0, 0.16);
+}
+
+.walkman-brand-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.walkman-brand-mark {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: #f4f4f6;
+}
+
+.walkman-chassis.is-silver .walkman-brand-mark {
+  color: #0e1015;
+}
+
+.walkman-model-code {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.walkman-chassis.is-silver .walkman-model-code {
+  color: rgba(14, 16, 21, 0.6);
+}
+
+.walkman-indicators {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.walkman-batt-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3a1919;
+  border: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.walkman-batt-led.is-lit {
+  background: #ff3b30;
+  box-shadow: 0 0 8px rgba(255, 59, 48, 0.75);
+}
+
+.walkman-batt-lbl {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  opacity: 0.65;
+}
+
+.walkman-mech-counter {
+  padding: 3px 7px;
+  background: #070709;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f4f4f6;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+/* Transparent Cassette Chamber */
+.walkman-window-frame {
+  background: #09090c;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  padding: 14px;
+  min-height: 224px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: inset 0 6px 20px rgba(0, 0, 0, 0.8);
+}
+
+.walkman-cassette {
+  position: relative;
+  background: linear-gradient(180deg, #25252b 0%, #17171c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 14px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.cassette-screw {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #52525c;
+  border: 1px solid #09090c;
+}
+
+.cassette-screw.is-tl { top: 6px; left: 6px; }
+.cassette-screw.is-tr { top: 6px; right: 6px; }
+.cassette-screw.is-bl { bottom: 6px; left: 6px; }
+.cassette-screw.is-br { bottom: 6px; right: 6px; }
+
+.cassette-label-sticker {
+  background: #eae7df;
+  color: #111115;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 3px solid var(--accent-color);
+}
+
+.cassette-label-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cassette-side-badge {
+  width: 24px;
+  height: 24px;
+  background: #111115;
+  color: #eae7df;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cassette-label-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cassette-label-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cassette-label-artist {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  color: #55545c;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cassette-label-thumb {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border: 1px solid #111115;
+  flex-shrink: 0;
+}
+
+.cassette-reel-slot {
+  background: #121216;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: 82px 1fr 82px;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.cassette-reel-housing {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cassette-tape-pack {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #18100d 45%, #34211a 60%, #160f0c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: width 0.5s linear, height 0.5s linear;
+}
+
+.cassette-spool {
+  position: relative;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e6e4de;
+  border: 3px solid #18181d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: retroSpin 2.4s linear infinite;
+  animation-play-state: paused;
+}
+
+.cassette-spool.is-spinning {
+  animation-play-state: running;
+}
+
+.cassette-spool span {
+  position: absolute;
+  width: 4px;
+  height: 100%;
+  background: #18181d;
+}
+
+.cassette-spool span:nth-child(2) { transform: rotate(60deg); }
+.cassette-spool span:nth-child(3) { transform: rotate(120deg); }
+
+.cassette-center-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #e6e4de;
+  font-family: var(--font-mono);
+}
+
+.cassette-time-readout {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.cassette-type-tag {
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 2px 4px;
+}
+
+.cassette-bottom-trapezoid {
+  height: 18px;
+  margin: 0 34px;
+  background: #121216;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.cassette-hole {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #070709;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.cassette-capstan {
+  width: 28px;
+  height: 5px;
+  background: #484852;
+}
+
+/* Eject / Disc Open Tray Selector */
+.walkman-tray-overlay,
+.discman-tray-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  height: 210px;
+  color: #f4f4f6;
+}
+
+.walkman-tray-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--accent-color);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.walkman-tray-close {
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #f4f4f6;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.walkman-tray-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.walkman-tray-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f4f4f6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.walkman-tray-item.is-active,
+.walkman-tray-item:hover {
+  border-color: var(--accent-color);
+  background: rgba(214, 59, 48, 0.16);
+}
+
+.walkman-tray-idx {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--accent-color);
+  flex-shrink: 0;
+}
+
+.walkman-tray-title {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.walkman-footer-rail {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.walkman-scrub-box,
+.walkman-vol-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.walkman-rail-lbl {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   3. FUNCTIONAL Y2K DISCMAN TRANSPARENT CD PLAYER
+   ========================================================================== */
+.discman-deck {
+  width: 410px;
+  max-width: 92vw;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(155deg, #23252c 0%, #13151a 60%, #0b0c0f 100%);
+  box-shadow:
+    0 34px 76px rgba(0, 0, 0, 0.68),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.discman-deck.is-silver {
+  background: linear-gradient(150deg, #e2e5ec 0%, #b8bec9 55%, #9ca3b0 100%);
+  color: #12151c;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.discman-deck.is-ice {
+  background: linear-gradient(150deg, rgba(215, 232, 248, 0.22) 0%, rgba(120, 155, 195, 0.14) 100%);
+  border-color: rgba(200, 225, 255, 0.35);
+}
+
+.discman-lid-housing {
+  padding: 14px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.discman-hinge-bar {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  opacity: 0.62;
+}
+
+.discman-window-well {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 266px;
+}
+
+.discman-cd-chamber {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  padding: 8px;
+  background: #0a0b0e;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 8px 26px rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.discman-cd-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #d7dce4 0%, #98a2b3 50%, #e5eaf2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: retroSpin 3.6s linear infinite;
+  animation-play-state: paused;
+}
+
+.discman-cd-disc.is-spinning {
+  animation-play-state: running;
+}
+
+.discman-cd-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.84;
+}
+
+/* Authentic Holographic Iridescent Compact Disc Reflection */
+.discman-cd-holo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 25deg,
+    rgba(255, 255, 255, 0.34) 0deg,
+    rgba(96, 212, 255, 0.22) 45deg,
+    rgba(255, 110, 199, 0.18) 90deg,
+    rgba(255, 240, 150, 0.18) 135deg,
+    rgba(255, 255, 255, 0.3) 180deg,
+    rgba(110, 255, 200, 0.2) 225deg,
+    rgba(155, 130, 255, 0.22) 270deg,
+    rgba(255, 255, 255, 0.32) 360deg
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.discman-cd-rings {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.discman-cd-label-ring {
+  position: absolute;
+  bottom: 18px;
+  padding: 2px 8px;
+  background: rgba(10, 11, 14, 0.72);
+  color: #f4f4f6;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.16em;
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.discman-cd-clamp {
+  position: relative;
+  z-index: 3;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: rgba(235, 240, 248, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.discman-cd-spindle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #14151a;
+  border: 3px solid #9ba2ae;
+}
+
+.discman-glass-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, transparent 48%, rgba(0, 0, 0, 0.25) 100%);
+  pointer-events: none;
+}
+
+.discman-control-bezel {
+  padding: 14px 20px 18px;
+  background: rgba(0, 0, 0, 0.26);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.discman-lcd-display {
+  padding: 9px 12px;
+  background: #17231e;
+  border: 1px solid rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.65);
+  color: #a5e8c8;
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.discman-lcd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.discman-lcd-time small {
+  opacity: 0.6;
+}
+
+.discman-lcd-marquee {
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.discman-sliders-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.discman-vol-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+}
+
+.discman-btn-row {
+  display: grid;
+  grid-template-columns: 0.8fr 0.8fr 1.6fr 0.8fr 0.8fr 1.1fr;
+  gap: 5px;
+}
+
+.discman-metal-btn {
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+
+.discman-metal-btn:active {
+  transform: scale(0.94);
+}
+
+.discman-metal-btn.is-active {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   4. FUNCTIONAL 90s SONY MINIDISC MZ-R900
+   ========================================================================== */
+.minidisc-deck {
+  width: 472px;
+  max-width: 92vw;
+  padding: 20px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(145deg, #cfd4dc 0%, #9fa6b2 48%, #828a97 100%);
+  color: #101319;
+  box-shadow:
+    0 34px 76px rgba(0, 0, 0, 0.65),
+    inset 0 2px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.26);
+}
+
+.minidisc-deck.is-obsidian {
+  background: linear-gradient(145deg, #272930 0%, #16181e 55%, #0e0f14 100%);
+  color: #f0f2f6;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 34px 76px rgba(0, 0, 0, 0.74),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.minidisc-deck.is-cobalt {
+  background: linear-gradient(145deg, #2a497d 0%, #183058 55%, #10203c 100%);
+  color: #f0f4fa;
+  border-color: rgba(160, 200, 255, 0.28);
+}
+
+.md-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.16);
+}
+
+.minidisc-deck.is-obsidian .md-top-header,
+.minidisc-deck.is-cobalt .md-top-header {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.md-brand-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.md-logo-badge {
+  padding: 4px 8px;
+  background: #101319;
+  color: #f2f4f8;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.minidisc-deck.is-obsidian .md-logo-badge {
+  background: var(--accent-color);
+  color: #ffffff;
+}
+
+.md-brand-lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.md-brand-name {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.md-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  opacity: 0.65;
+}
+
+.md-format-stamp {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 3px 7px;
+  border: 1px solid currentColor;
+  opacity: 0.72;
+}
+
+/* Dot-Matrix Pixel LCD Strip */
+.md-dotmatrix-lcd {
+  background: #111c21;
+  border: 2px solid #090c0f;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 1fr 78px;
+  gap: 12px;
+  color: #8ee6ff;
+  font-family: var(--font-mono);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.78);
+}
+
+.md-lcd-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.md-lcd-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.md-lcd-badge {
+  background: #8ee6ff;
+  color: #0b1418;
+  padding: 1px 5px;
+}
+
+.md-lcd-flag {
+  border: 1px solid rgba(142, 230, 255, 0.6);
+  padding: 0 4px;
+  font-size: 8px;
+}
+
+.md-lcd-scroll-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.md-lcd-progress-rail {
+  height: 5px;
+  background: rgba(142, 230, 255, 0.18);
+  cursor: pointer;
+}
+
+.md-lcd-progress-fill {
+  height: 100%;
+  background: #8ee6ff;
+}
+
+.md-lcd-eq {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  gap: 2px;
+  height: 44px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(142, 230, 255, 0.2);
+}
+
+.md-lcd-eq-bar {
+  width: 100%;
+  background: #8ee6ff;
+  transition: height 0.05s linear;
+}
+
+/* Body Split: Square MiniDisc Cartridge + Jog Dial */
+.md-body-split {
+  display: grid;
+  grid-template-columns: 178px 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.md-cartridge-window {
+  height: 178px;
+  background: #0c0d11;
+  border: 2px solid rgba(0, 0, 0, 0.45);
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.8);
+  box-sizing: border-box;
+}
+
+.md-cartridge-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.md-cartridge-shutter {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  width: 34px;
+  height: 22px;
+  background: linear-gradient(180deg, #b8bec8 0%, #7d8594 100%);
+  color: #101318;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.md-micro-disc {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #cdd4df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: retroSpin 2.8s linear infinite;
+  animation-play-state: paused;
+}
+
+.md-micro-disc.is-spinning {
+  animation-play-state: running;
+}
+
+.md-micro-disc-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+.md-micro-disc-holo {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, rgba(255,255,255,0.35), rgba(100,220,255,0.25), rgba(255,255,255,0.1), rgba(180,140,255,0.25), rgba(255,255,255,0.35));
+  mix-blend-mode: screen;
+}
+
+.md-micro-disc-hub {
+  position: relative;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #14161c;
+  border: 3px solid #d5dbe4;
+}
+
+.md-group-list {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.md-group-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border: 1px solid rgba(142, 230, 255, 0.2);
+  background: rgba(142, 230, 255, 0.06);
+  color: #dff7ff;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.md-group-item.is-active {
+  background: #8ee6ff;
+  color: #0b1418;
+  font-weight: 700;
+}
+
+.md-group-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.md-controls-deck {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.md-jog-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.md-jog-dial {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #eef1f6 0%, #99a1b0 100%);
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.md-jog-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 0, 0, 0.3);
+  transition: transform 0.12s ease;
+}
+
+.md-jog-dimple {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #232730;
+}
+
+.md-jog-center {
+  position: relative;
+  z-index: 2;
+  font-size: 13px;
+  color: #101319;
+}
+
+.md-jog-caption {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  opacity: 0.72;
+}
+
+.md-micro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+.md-micro-btn {
+  height: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  background: rgba(255, 255, 255, 0.28);
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.minidisc-deck.is-obsidian .md-micro-btn,
+.minidisc-deck.is-cobalt .md-micro-btn {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.md-micro-btn.is-wide {
+  grid-column: span 2;
+}
+
+.md-micro-btn.is-active {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.md-vol-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.md-vol-strip span {
+  white-space: nowrap;
+}
+
+@keyframes retroSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 540px) {
+  .md-body-split {
+    grid-template-columns: 1fr;
+  }
+  .md-cartridge-window {
+    height: 156px;
+  }
+}
+
+/* Translucent Cassette Companion HUD & Tray */
+.walkman-tray-modal {
+  width: 470px;
+  max-width: 92vw;
+  min-height: 280px;
+  padding: 20px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--gray-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.translucent-hud-strip {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--gray-border-strong);
+}
+
+.translucent-hud-time {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.translucent-hud-sep {
+  color: var(--gray-border-strong);
+}

@@ -1,5 +1,31 @@
 const mongoose = require('mongoose');
 
+const trackNoteSchema = new mongoose.Schema(
+  {
+    timestamp: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    text: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 200,
+    },
+    author: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
+    authorName: {
+      type: String,
+      default: 'SANATÇI',
+    },
+  },
+  { timestamps: true }
+);
+
 const trackSchema = new mongoose.Schema(
   {
     title: {
@@ -19,6 +45,22 @@ const trackSchema = new mongoose.Schema(
       type: Number, // Saniye cinsinden süre
       default: 0,
       min: [0, 'Duration cannot be negative'],
+    },
+    bpm: {
+      type: Number,
+      default: null,
+      min: 20,
+      max: 300,
+    },
+    musicalKey: {
+      type: String,
+      default: '',
+      trim: true,
+      maxlength: 20,
+    },
+    notes: {
+      type: [trackNoteSchema],
+      default: [],
     },
     project: {
       type: mongoose.Schema.Types.ObjectId,

@@ -8,10 +8,10 @@ const DEFAULT_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789_#*';
 export function useScrambleText(originalText = '', options = {}) {
   const {
     chars = DEFAULT_CHARS,
-    duration = 240, // Snappy & glitch-free duration
+    duration = 240,
   } = options;
 
-  const [displayText, setDisplayText] = useState(originalText);
+  const [scrambledText, setScrambledText] = useState(null);
   const rafRef = useRef(null);
   const isScramblingRef = useRef(false);
 
@@ -30,7 +30,6 @@ export function useScrambleText(originalText = '', options = {}) {
       const progress = Math.min(1, elapsed / duration);
       const revealedCount = Math.floor(progress * len);
 
-      // Throttle updates for smooth 30-60fps rendering without React lag
       if (now - lastUpdate > 30 || progress >= 1) {
         lastUpdate = now;
         let scrambled = '';
@@ -43,14 +42,14 @@ export function useScrambleText(originalText = '', options = {}) {
             scrambled += chars[Math.floor(Math.random() * chars.length)];
           }
         }
-        setDisplayText(scrambled);
+        setScrambledText(scrambled);
       }
 
       if (progress < 1 && isScramblingRef.current) {
         rafRef.current = requestAnimationFrame(tick);
       } else {
         isScramblingRef.current = false;
-        setDisplayText(originalText);
+        setScrambledText(null);
       }
     };
 
@@ -63,16 +62,15 @@ export function useScrambleText(originalText = '', options = {}) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
-    setDisplayText(originalText);
-  }, [originalText]);
+    setScrambledText(null);
+  }, []);
 
   useEffect(() => {
-    setDisplayText(originalText);
     return () => {
       isScramblingRef.current = false;
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, [originalText]);
 
-  return { displayText, startScramble, resetText };
+  return { displayText: scrambledText ?? originalText, startScramble, resetText };
 }

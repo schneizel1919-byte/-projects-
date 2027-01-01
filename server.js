@@ -1,8 +1,10 @@
 require('dotenv').config();
+const http = require('http');
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
+const { initSocketServer } = require('./socket/socketServer');
 
 // Rotalar
 const authRoutes = require('./routes/authRoutes');
@@ -11,6 +13,7 @@ const projectRoutes = require('./routes/projectRoutes');
 const trackRoutes = require('./routes/trackRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
 const guestRoutes = require('./routes/guestRoutes');
+const socialRoutes = require('./routes/socialRoutes');
 const path = require('path');
 
 // Veritabanına bağlan
@@ -37,6 +40,7 @@ app.use('/api/projects', projectRoutes);
 app.use('/api/tracks', trackRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/guest', guestRoutes);
+app.use('/api/social', socialRoutes);
 
 // Uploads klasörünü tarayıcıya aç (CORS destekli Web Audio API için)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'), {
@@ -55,6 +59,9 @@ app.use(notFound);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`🚀 Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
+const httpServer = http.createServer(app);
+initSocketServer(httpServer, corsOptions);
+
+httpServer.listen(PORT, () => {
+  console.log(`🚀 Server running in ${process.env.NODE_ENV} mode on port ${PORT} (HTTP + Socket.io)`);
 });

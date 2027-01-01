@@ -4,6 +4,7 @@ import App from './App.jsx';
 import './index.css';
 import { BrowserRouter } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { SocketProvider } from './context/SocketContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { PlayerProvider } from './context/PlayerContext';
 import { Toaster } from 'react-hot-toast';
@@ -12,27 +13,38 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <ThemeProvider>
+        <SocketProvider>
+          <ThemeProvider>
           <PlayerProvider>
             <App />
             <Toaster
               position="bottom-right"
+              containerStyle={{
+                bottom: 52,
+                right: 24,
+              }}
               toastOptions={{
                 style: {
                   borderRadius: '0',
-                  background: '#111',
-                  color: '#fff',
-                  border: '1px solid #333',
-                  fontSize: '14px',
+                  background: 'var(--bg-surface-elevated)',
+                  color: 'var(--text-color)',
+                  border: '1px solid var(--gray-border-strong)',
+                  fontFamily: "'IBM Plex Mono', monospace",
+                  fontSize: '11px',
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  padding: '12px 16px',
+                  boxShadow: 'none',
                 },
                 iconTheme: {
-                  primary: '#fff',
-                  secondary: '#111',
+                  primary: 'var(--accent-color)',
+                  secondary: 'var(--bg-surface-elevated)',
                 },
               }}
             />
           </PlayerProvider>
-        </ThemeProvider>
+          </ThemeProvider>
+        </SocketProvider>
       </AuthProvider>
     </BrowserRouter>
   </React.StrictMode>

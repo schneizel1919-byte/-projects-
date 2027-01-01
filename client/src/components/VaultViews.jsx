@@ -2,38 +2,32 @@ import { useState, useEffect } from 'react';
 import { formatUrl } from '../utils/formatUrl';
 import { useScrambleText } from '../utils/scrambleText';
 import { resolveArtistName } from '../utils/resolveArtistName';
-
-// Format Badge Helper: >6 -> [ALBUM], 2-6 -> [EP], <=1 -> [SINGLE]
-export const getReleaseFormat = (project) => {
-  const count = project?.tracks?.length || 0;
-  const isExplicitSingle = project?.description?.toLowerCase()?.includes('single');
-  if (count > 6) return '[ALBUM]';
-  if (count >= 2 && !isExplicitSingle) return '[EP]';
-  return '[SINGLE]';
-};
+import { getReleaseFormat } from '../utils/releaseFormat';
 
 const formatLabel = (project) => {
   const tag = getReleaseFormat(project);
-  if (tag === '[ALBUM]') return 'Albüm';
+  if (tag === '[ALBUM]') return 'ALBÜM';
   if (tag === '[EP]') return 'EP';
-  return 'Single';
+  return 'SINGLE';
 };
 
-const PlayPauseSvg = ({ isPlaying, size = 14, playOffset = false }) =>
+const PlayPauseSvg = ({ isPlaying, size = 12, playOffset = false }) =>
   isPlaying ? (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+      <rect x="5" y="4" width="4.5" height="16" />
+      <rect x="14.5" y="4" width="4.5" height="16" />
     </svg>
   ) : (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" style={playOffset ? { marginLeft: '2px' } : undefined}>
-      <path d="M8 5v14l11-7z" />
+      <polygon points="6,4 20,12 6,20" />
     </svg>
   );
 
 const TrashSvg = ({ size = 13 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="3 6 5 6 21 6" />
-    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" strokeLinejoin="miter">
+    <line x1="3" y1="6" x2="21" y2="6" />
+    <path d="M19 6v14H5V6" />
+    <path d="M8 6V4h8v2" />
   </svg>
 );
 
@@ -53,23 +47,23 @@ export const VaultIndexRow = ({
 }) => {
   const [isHovered, setIsHovered] = useState(false);
 
-  const title = project.title || 'Başlıksız Proje';
+  const title = project.title || 'BAŞLIKSIZ PROJE';
   const formatTag = getReleaseFormat(project);
-  const trackCount = `${project.tracks?.length || 0} Parça`;
+  const trackCount = `${project.tracks?.length || 0} PARÇA`;
   const year = project.createdAt
     ? new Date(project.createdAt).getFullYear()
     : new Date().getFullYear();
 
   const { displayText: titleText, startScramble: scrambleTitle, resetText: resetTitle } =
-    useScrambleText(title, { duration: 220 });
+    useScrambleText(title, { duration: 200 });
   const { displayText: catText, startScramble: scrambleCat, resetText: resetCat } =
-    useScrambleText(catNumber, { duration: 220 });
+    useScrambleText(catNumber, { duration: 200 });
   const { displayText: formatText, startScramble: scrambleFormat, resetText: resetFormat } =
-    useScrambleText(formatTag, { duration: 220 });
+    useScrambleText(formatTag, { duration: 200 });
   const { displayText: trackText, startScramble: scrambleTracks, resetText: resetTracks } =
-    useScrambleText(trackCount, { duration: 220 });
+    useScrambleText(trackCount, { duration: 200 });
   const { displayText: yearText, startScramble: scrambleYear, resetText: resetYear } =
-    useScrambleText(String(year), { duration: 220 });
+    useScrambleText(String(year), { duration: 200 });
 
   const handleMouseEnter = () => {
     setIsHovered(true);
@@ -121,7 +115,7 @@ export const VaultIndexRow = ({
           onClick={onQuickPlay}
           title={isCurrentPlaying && isPlaying ? 'Durdur' : 'Oynat'}
         >
-          <PlayPauseSvg isPlaying={isCurrentPlaying && isPlaying} size={14} />
+          <PlayPauseSvg isPlaying={isCurrentPlaying && isPlaying} size={11} />
         </button>
       </div>
     </li>
@@ -132,8 +126,7 @@ export const VaultIndexRow = ({
 const audioDurationCache = new Map();
 
 const TrackDurationItem = ({ track, isTrackCurrent, isPlaying }) => {
-  const [duration, setDuration] = useState(() => {
-    if (track.duration && track.duration > 0) return track.duration;
+  const [fetchedDuration, setFetchedDuration] = useState(() => {
     if (track.audioUrl && audioDurationCache.has(track.audioUrl)) {
       return audioDurationCache.get(track.audioUrl);
     }
@@ -141,22 +134,16 @@ const TrackDurationItem = ({ track, isTrackCurrent, isPlaying }) => {
   });
 
   useEffect(() => {
-    if (track.duration && track.duration > 0) {
-      setDuration(track.duration);
-      return;
-    }
+    if (track.duration && track.duration > 0) return;
     if (!track.audioUrl) return;
-    if (audioDurationCache.has(track.audioUrl)) {
-      setDuration(audioDurationCache.get(track.audioUrl));
-      return;
-    }
+    if (audioDurationCache.has(track.audioUrl)) return;
     const audio = new Audio();
     audio.src = formatUrl(track.audioUrl);
     audio.preload = 'metadata';
     const onLoaded = () => {
       if (audio.duration && !isNaN(audio.duration) && isFinite(audio.duration)) {
         audioDurationCache.set(track.audioUrl, audio.duration);
-        setDuration(audio.duration);
+        setFetchedDuration(audio.duration);
       }
     };
     audio.addEventListener('loadedmetadata', onLoaded);
@@ -165,6 +152,13 @@ const TrackDurationItem = ({ track, isTrackCurrent, isPlaying }) => {
       audio.src = '';
     };
   }, [track.audioUrl, track.duration]);
+
+  const duration =
+    track.duration && track.duration > 0
+      ? track.duration
+      : track.audioUrl && audioDurationCache.has(track.audioUrl)
+      ? audioDurationCache.get(track.audioUrl)
+      : fetchedDuration;
 
   const formatted =
     duration && duration > 0
@@ -178,7 +172,7 @@ const TrackDurationItem = ({ track, isTrackCurrent, isPlaying }) => {
   );
 };
 
-// 2. LARGE ROW LIST (DISCOGRAPHY RELEASE BLOCK)
+// 2. EDITORIAL DISCOGRAPHY BLOCK (COMFORTABLE)
 export const VaultReleaseBlock = ({
   project,
   index,
@@ -189,11 +183,12 @@ export const VaultReleaseBlock = ({
   onClick,
   onQuickPlay,
   onPlayTrack,
+  onEdit,
   onDelete,
 }) => {
   const coverSrc = project.coverImageUrl ? formatUrl(project.coverImageUrl) : '';
   const formatTitle = formatLabel(project);
-  const trackCount = `${project.tracks?.length || 0} şarkı`;
+  const trackCount = `${project.tracks?.length || 0} PARÇA`;
   const year = project.createdAt
     ? new Date(project.createdAt).getFullYear()
     : new Date().getFullYear();
@@ -211,19 +206,19 @@ export const VaultReleaseBlock = ({
           {coverSrc ? (
             <img src={coverSrc} alt="" className="vault-release-cover" />
           ) : (
-            <div className="vault-release-cover-empty">Görsel Yok</div>
+            <div className="vault-release-cover-empty">GÖRSEL YOK</div>
           )}
         </div>
 
         <div className="vault-release-meta">
           <h2 className="vault-release-title" onClick={onClick} title="Projeyi Aç">
-            {project.title || 'Başlıksız Proje'}
+            {project.title || 'BAŞLIKSIZ PROJE'}
           </h2>
           <div className="vault-release-sub">
             <span>{formatTitle}</span>
-            <span className="vault-release-dot">•</span>
+            <span className="vault-release-dot">/</span>
             <span>{year}</span>
-            <span className="vault-release-dot">•</span>
+            <span className="vault-release-dot">/</span>
             <span>{trackCount}</span>
             <span className="vault-release-cat-badge">{catNumber}</span>
           </div>
@@ -234,12 +229,24 @@ export const VaultReleaseBlock = ({
               onClick={() => onQuickPlay(project)}
               title={isProjectPlaying && isPlaying ? 'Durdur' : 'Tümünü Çal'}
             >
-              <PlayPauseSvg isPlaying={isProjectPlaying && isPlaying} size={18} playOffset />
+              <PlayPauseSvg isPlaying={isProjectPlaying && isPlaying} size={11} />
+              <span>{isProjectPlaying && isPlaying ? 'DURAKLAT' : 'OYNAT'}</span>
             </button>
+
+            {onEdit && (
+              <button
+                type="button"
+                onClick={() => onEdit(project)}
+                className="vault-release-edit-btn"
+                title="Projeyi Düzenle"
+              >
+                DÜZENLE
+              </button>
+            )}
 
             {onDelete && (
               <button onClick={() => onDelete(project._id)} className="vault-release-del-btn" title="Projeyi Sil">
-                <TrashSvg size={14} />
+                <TrashSvg size={13} />
               </button>
             )}
           </div>
@@ -248,18 +255,13 @@ export const VaultReleaseBlock = ({
 
       <div className="vault-release-tracklist">
         {!project.tracks || project.tracks.length === 0 ? (
-          <div className="vault-release-no-tracks">Bu projede henüz kayıtlı parça yok.</div>
+          <div className="vault-release-no-tracks">BU PROJEDE KAYITLI PARÇA BULUNMUYOR.</div>
         ) : (
           <>
             <div className="vault-tracklist-head">
-              <span className="vault-tl-col-num">#</span>
-              <span className="vault-tl-col-title">Başlık</span>
-              <span className="vault-tl-col-time">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-              </span>
+              <span className="vault-tl-col-num">NO</span>
+              <span className="vault-tl-col-title">PARÇA</span>
+              <span className="vault-tl-col-time">SÜRE</span>
             </div>
 
             <div className="vault-tracklist-body">
@@ -272,12 +274,12 @@ export const VaultReleaseBlock = ({
                     onClick={() => onPlayTrack(track, project)}
                   >
                     <div className="vault-track-row-num">
-                      <span className="vault-track-idx-num">{tIdx + 1}</span>
+                      <span className="vault-track-idx-num">{String(tIdx + 1).padStart(2, '0')}</span>
                       <button
                         type="button"
                         className={`vault-track-play-icon ${isTrackCurrent && isPlaying ? 'is-playing' : ''}`}
                       >
-                        <PlayPauseSvg isPlaying={isTrackCurrent && isPlaying} size={11} />
+                        <PlayPauseSvg isPlaying={isTrackCurrent && isPlaying} size={10} />
                       </button>
                     </div>
                     <div className="vault-track-row-info">
@@ -300,7 +302,7 @@ export const VaultReleaseBlock = ({
   );
 };
 
-// 3. 1x1 SQUARE ALBUM GRID CARD
+// 3. 1x1 ARCHIVAL LOOKBOOK GRID CARD
 export const VaultAlbumGridCard = ({
   project,
   index,
@@ -310,6 +312,8 @@ export const VaultAlbumGridCard = ({
   onHover,
   onClick,
   onQuickPlay,
+  onEdit,
+  onDelete,
 }) => {
   const coverSrc = project.coverImageUrl ? formatUrl(project.coverImageUrl) : '';
   const formatTitle = formatLabel(project);
@@ -327,8 +331,34 @@ export const VaultAlbumGridCard = ({
         {coverSrc ? (
           <img src={coverSrc} alt="" className="vault-album-art" />
         ) : (
-          <div className="vault-album-art-empty">Kapak Yok</div>
+          <div className="vault-album-art-empty">KAPAK YOK</div>
         )}
+
+        {(onEdit || onDelete) && (
+          <div className="vault-album-card-actions" onClick={(e) => e.stopPropagation()}>
+            {onEdit && (
+              <button
+                type="button"
+                className="vault-album-mini-btn"
+                onClick={() => onEdit(project)}
+                title="Projeyi Düzenle"
+              >
+                DÜZ
+              </button>
+            )}
+            {onDelete && (
+              <button
+                type="button"
+                className="vault-album-mini-btn is-danger"
+                onClick={() => onDelete(project._id)}
+                title="Projeyi Sil"
+              >
+                <TrashSvg size={11} />
+              </button>
+            )}
+          </div>
+        )}
+
         <button
           className={`vault-album-play-btn ${isCurrentPlaying && isPlaying ? 'is-playing' : ''}`}
           onClick={(e) => {
@@ -337,17 +367,17 @@ export const VaultAlbumGridCard = ({
           }}
           title={isCurrentPlaying && isPlaying ? 'Durdur' : 'Oynat'}
         >
-          <PlayPauseSvg isPlaying={isCurrentPlaying && isPlaying} size={16} playOffset />
+          <PlayPauseSvg isPlaying={isCurrentPlaying && isPlaying} size={13} playOffset />
         </button>
       </div>
 
       <div className="vault-album-info">
         <span className="vault-album-title" title={project.title}>
-          {project.title || 'Başlıksız'}
+          {project.title || 'BAŞLIKSIZ'}
         </span>
         <div className="vault-album-meta">
           <span>{year}</span>
-          <span>•</span>
+          <span>/</span>
           <span>{formatTitle}</span>
         </div>
       </div>
@@ -357,25 +387,17 @@ export const VaultAlbumGridCard = ({
 
 // 4. VAULT SORT BAR (FOR COMFORTABLE & GRID VIEWS)
 const SORT_OPTIONS = [
-  { key: 'cat', label: 'Katalog', title: 'Kataloğa göre sırala' },
-  { key: 'title', label: 'Proje / Başlık', title: 'Başlığa göre sırala (A-Z / Z-A)' },
-  { key: 'format', label: 'Tür', title: 'Türe göre sırala (Albüm / EP / Single)' },
-  { key: 'tracks', label: 'Parça', title: 'Parça sayısına göre sırala' },
-  { key: 'year', label: 'Yıl', title: 'Tarihe / Yıla göre sırala' },
+  { key: 'cat', label: 'KATALOG', title: 'Kataloğa göre sırala' },
+  { key: 'title', label: 'BAŞLIK', title: 'Başlığa göre sırala (A-Z / Z-A)' },
+  { key: 'format', label: 'TÜR', title: 'Türe göre sırala (Albüm / EP / Single)' },
+  { key: 'tracks', label: 'PARÇA', title: 'Parça sayısına göre sırala' },
+  { key: 'year', label: 'YIL', title: 'Tarihe / Yıla göre sırala' },
 ];
 
 export const VaultSortBar = ({ sortConfig, onSort }) => (
   <div className="vault-view-sort-bar">
     <div className="vault-sort-bar-left">
-      <span className="vault-sort-bar-label">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="21" y1="10" x2="3" y2="10" />
-          <line x1="21" y1="6" x2="3" y2="6" />
-          <line x1="21" y1="14" x2="3" y2="14" />
-          <line x1="21" y1="18" x2="7" y2="18" />
-        </svg>
-        Sırala:
-      </span>
+      <span className="vault-sort-bar-label">SIRALAMA</span>
     </div>
 
     <div className="vault-sort-chips">

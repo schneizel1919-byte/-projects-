@@ -1,6 +1,8 @@
 import { useState, useCallback } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import Cropper from 'react-easy-crop';
 import { getCroppedImgFile } from '../utils/cropImage';
+import { CAMERA_EASE, EXIT_EASE, DURATIONS } from '../motion/motionConfig';
 import './ImageCropModal.css';
 
 const ImageCropModal = ({
@@ -40,11 +42,24 @@ const ImageCropModal = ({
     }
   };
 
-  if (!isOpen || !imageSrc) return null;
-
   return (
-    <div className="crop-modal-overlay" onClick={onClose}>
-      <div className="crop-modal-box" onClick={(e) => e.stopPropagation()}>
+    <AnimatePresence>
+      {isOpen && imageSrc && (
+        <motion.div
+          className="crop-modal-overlay"
+          data-studio-modal="true"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: { duration: DURATIONS.overlayIn, ease: CAMERA_EASE } }}
+          exit={{ opacity: 0, transition: { duration: DURATIONS.overlayOut, ease: EXIT_EASE } }}
+          onClick={onClose}
+        >
+          <motion.div
+            className="crop-modal-box"
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: DURATIONS.overlayIn, ease: CAMERA_EASE } }}
+            exit={{ opacity: 0, scale: 0.97, y: 6, transition: { duration: DURATIONS.overlayOut, ease: EXIT_EASE } }}
+            onClick={(e) => e.stopPropagation()}
+          >
         {/* Header */}
         <div className="crop-modal-header">
           <h3 className="crop-modal-title">
@@ -114,8 +129,10 @@ const ImageCropModal = ({
             {isProcessing ? 'İşleniyor...' : 'Kadrajı Onayla'}
           </button>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 

@@ -1,0 +1,713 @@
+/* ==========================================================================
+   CINEMA STANDARD STAGE — LIVING ADAPTIVE COLOR + 3D SLEEVE FLIP + ZEN MODE
+   ========================================================================== */
+
+.cinema-stage-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Living Adaptive Room Background */
+.cinema-room-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 45%,
+    var(--cinema-glow) 0%,
+    var(--cinema-room) 68%,
+    var(--bg-color) 100%
+  );
+  transition: background 0.7s ease;
+  z-index: 0;
+}
+
+/* 60fps Sub-Bass Breathing Aura behind the cover */
+.cinema-bass-aura {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--cinema-accent) 0%,
+    var(--cinema-glow) 36%,
+    transparent 72%
+  );
+  filter: blur(80px);
+  opacity: 0.34;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+/* Center Arena (Ghost Prev · 3D Sleeve · Ghost Next) */
+.cinema-center-arena {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 6vw, 96px);
+  padding: 76px 40px 104px;
+  box-sizing: border-box;
+}
+
+/* Recessed Z-Depth Prev / Next Ghost Sleeves */
+.cinema-ghost-sleeve {
+  width: 196px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  opacity: 0.24;
+  transform: scale(0.92);
+  transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 0;
+  color: var(--text-muted);
+}
+
+.cinema-ghost-sleeve:hover {
+  opacity: 0.82;
+  transform: scale(0.98);
+  color: var(--text-pure);
+}
+
+.cinema-stage-root.is-zen .cinema-ghost-sleeve {
+  opacity: 0.08;
+}
+
+.cinema-ghost-art-wrap {
+  width: 196px;
+  height: 196px;
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 48px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.36);
+}
+
+.cinema-ghost-art-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cinema-ghost-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  max-width: 186px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Monumental 3D Flippable Album Sleeve */
+.cinema-sleeve-perspective {
+  perspective: 1400px;
+  width: min(440px, 76vw, 52vh);
+  height: min(440px, 76vw, 52vh);
+  flex-shrink: 0;
+}
+
+.cinema-sleeve-tilt-layer {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cinema-sleeve-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cinema-sleeve-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.cinema-sleeve-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 38px 90px rgba(0, 0, 0, 0.52),
+    0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+.cinema-sleeve-face.is-front {
+  cursor: pointer;
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mode-light .cinema-sleeve-face.is-front {
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0 30px 72px rgba(0, 0, 0, 0.18),
+    0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.cinema-front-motion {
+  width: 100%;
+  height: 100%;
+}
+
+.cinema-front-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cinema-front-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--bg-surface-elevated);
+}
+
+.cinema-front-monogram {
+  font-family: var(--font-display);
+  font-size: 132px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-pure);
+  opacity: 0.16;
+}
+
+.cinema-front-empty-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.cinema-front-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cinema-flip-whisper {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 5px 10px;
+  background: rgba(11, 11, 14, 0.78);
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.cinema-sleeve-face.is-front:hover .cinema-flip-whisper {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* BACK FACE — Record Sleeve Back (Tracklist + Liner Notes + Studio Pins) */
+.cinema-sleeve-face.is-back {
+  transform: rotateY(180deg);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--gray-border-strong);
+  border-top: 3px solid var(--cinema-accent);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--text-color);
+}
+
+.cinema-back-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--gray-border);
+  background: var(--bg-color);
+}
+
+.cinema-back-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cinema-back-kicker {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--cinema-accent);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cinema-back-track-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-pure);
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cinema-back-flip-btn {
+  padding: 6px 10px;
+  border: 1px solid var(--gray-border-strong);
+  background: transparent;
+  color: var(--text-pure);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.cinema-back-flip-btn:hover {
+  background: var(--invert-bg);
+  color: var(--invert-text);
+}
+
+.cinema-back-credits {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--gray-border-subtle);
+}
+
+.cinema-back-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--gray-border);
+}
+
+.cinema-back-tab {
+  padding: 10px 8px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.cinema-back-tab.is-active {
+  color: var(--text-pure);
+  border-bottom-color: var(--cinema-accent);
+  background: var(--bg-surface);
+}
+
+.cinema-back-body {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cinema-back-notes-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cinema-back-note-form {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--gray-border);
+  background: var(--bg-color);
+}
+
+.cinema-back-note-stamp {
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--cinema-accent);
+}
+
+.cinema-back-note-input {
+  flex: 1;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--text-pure);
+  font-size: 12px;
+  outline: none;
+}
+
+.cinema-back-note-add {
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  background: var(--invert-bg);
+  color: var(--invert-text);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+}
+
+.cinema-back-note-add:disabled {
+  opacity: 0.35;
+}
+
+.cinema-back-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.cinema-back-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border: none;
+  border-bottom: 1px solid var(--gray-border-subtle);
+  background: transparent;
+  color: var(--text-color);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.cinema-back-row:hover {
+  background: var(--bg-hover);
+}
+
+.cinema-back-row.is-current {
+  background: var(--bg-surface);
+  color: var(--cinema-accent);
+}
+
+.cinema-back-num {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--cinema-accent);
+  min-width: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cinema-back-row-title {
+  flex: 1;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cinema-back-row-meta {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-dim);
+}
+
+.cinema-back-note-del {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cinema-back-note-del:hover {
+  color: var(--danger-color);
+}
+
+.cinema-back-empty {
+  padding: 36px 20px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--text-dim);
+}
+
+/* Bottom Whisper Waveform Control Dock */
+.cinema-whisper-dock {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  padding: 14px 36px 20px;
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(320px, 1.5fr) minmax(200px, 1fr);
+  align-items: center;
+  gap: 24px;
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 8, 10, 0.72) 45%, rgba(8, 8, 10, 0.92) 100%);
+  box-sizing: border-box;
+  transition: opacity 0.55s ease;
+}
+
+.mode-light .cinema-whisper-dock {
+  background: linear-gradient(180deg, transparent 0%, rgba(243, 241, 236, 0.8) 45%, rgba(243, 241, 236, 0.96) 100%);
+}
+
+.cinema-stage-root.is-zen .cinema-whisper-dock {
+  opacity: 0.12;
+}
+
+.cinema-stage-root.is-zen .cinema-whisper-dock:hover {
+  opacity: 1;
+}
+
+.cinema-dock-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cinema-dock-thumb {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--bg-surface);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cinema-dock-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cinema-dock-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cinema-dock-title {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-pure);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cinema-dock-artist {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cinema-dock-artist.is-clickable:hover {
+  color: var(--cinema-accent);
+  cursor: pointer;
+}
+
+.cinema-dock-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cinema-dock-transport {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cinema-dock-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.12s ease, transform 0.08s ease;
+}
+
+.cinema-dock-btn:hover {
+  color: var(--text-pure);
+}
+
+.cinema-dock-btn.is-active {
+  color: var(--cinema-accent);
+}
+
+.cinema-dock-play {
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: var(--invert-bg);
+  color: var(--invert-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.14s ease, transform 0.08s ease;
+}
+
+.cinema-dock-play:hover,
+.cinema-dock-play.is-playing {
+  background: var(--cinema-accent);
+  color: #ffffff;
+}
+
+.cinema-dock-wave-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cinema-dock-wave-row .waveform-bar-col.is-played .waveform-bar-top,
+.cinema-dock-wave-row .waveform-bar-col.is-played .waveform-bar-reflect {
+  background: var(--cinema-accent);
+}
+
+.cinema-dock-time {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-dim);
+  min-width: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cinema-dock-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cinema-dock-pill {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--gray-border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.cinema-dock-pill:hover,
+.cinema-dock-pill.is-active {
+  background: var(--cinema-accent);
+  border-color: var(--cinema-accent);
+  color: #ffffff;
+}
+
+.cinema-dock-vol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cinema-vol-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 78px;
+  height: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+.cinema-vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 12px;
+  background: var(--text-pure);
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .cinema-ghost-sleeve {
+    display: none;
+  }
+  .cinema-whisper-dock {
+    grid-template-columns: 1fr;
+    padding: 12px 18px 18px;
+    gap: 12px;
+  }
+  .cinema-dock-left,
+  .cinema-dock-right {
+    display: none;
+  }
+}

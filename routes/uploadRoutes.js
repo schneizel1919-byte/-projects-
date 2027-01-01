@@ -5,38 +5,44 @@ const fs = require('fs');
 const router = express.Router();
 const { protect } = require('../middleware/authMiddleware');
 
-// Eğer uploads klasörü yoksa oluştur
 const uploadDir = path.join(__dirname, '../uploads');
 if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir);
+  fs.mkdirSync(uploadDir, { recursive: true });
 }
 
-// Multer Disk Storage Ayarları
+const ALLOWED_EXTENSIONS = new Set([
+  '.mp3', '.wav', '.flac', '.ogg', '.m4a', '.aac',
+  '.jpg', '.jpeg', '.png', '.webp',
+]);
+
 const storage = multer.diskStorage({
   destination(req, file, cb) {
-    cb(null, 'uploads/');
+    cb(null, uploadDir);
   },
   filename(req, file, cb) {
-    cb(null, `audio-${Date.now()}${path.extname(file.originalname)}`);
+    const ext = path.extname(file.originalname).toLowerCase();
+    const prefix = file.mimetype?.startsWith('image/') ? 'img' : 'audio';
+    const rand = Math.round(Math.random() * 1e6);
+    cb(null, `${prefix}-${Date.now()}-${rand}${ext}`);
   },
 });
 
-// Sadece ses ve resim (kapak için) dosyalarına izin ver
 function checkFileType(file, cb) {
-  const filetypes = /mp3|wav|ogg|jpg|jpeg|png|mpeg/;
-  const extname = filetypes.test(path.extname(file.originalname).toLowerCase());
-  const mimetype = filetypes.test(file.mimetype);
+  const ext = path.extname(file.originalname).toLowerCase();
+  const mime = (file.mimetype || '').toLowerCase();
+  const isValidExt = ALLOWED_EXTENSIONS.has(ext);
+  const isValidMime = mime.startsWith('audio/') || mime.startsWith('image/') || mime === 'application/octet-stream';
 
-  if (extname && mimetype) {
+  if (isValidExt && isValidMime) {
     return cb(null, true);
-  } else {
-    cb(new Error('Desteklenmeyen dosya formatı! Sadece mp3/wav veya jpg/png yükleyebilirsiniz.'));
   }
+  cb(new Error('Desteklenmeyen dosya formatı! Ses (mp3, wav, flac, ogg, m4a, aac) veya görsel (jpg, png, webp) yükleyebilirsiniz.'));
 }
 
 const upload = multer({
   storage,
-  fileFilter: function (req, file, cb) {
+  limits: { fileSize: 50 * 1024 * 1024 }, // 50 MB max
+  fileFilter(req, file, cb) {
     checkFileType(file, cb);
   },
 });
@@ -48,15 +54,11 @@ router.post('/', protect, upload.single('file'), (req, res) => {
   if (!req.file) {
     return res.status(400).json({ message: 'Lütfen bir dosya seçin' });
   }
-  
-  // Windows'daki ters slash (\) karakterlerini URL için düz slasha (/) çevirir
-  const normalizedPath = req.file.path.replace(/\\/g, '/');
-  
-  // İstek atılan sunucunun adresini (Render veya Localhost) dinamik olarak al
+
   const protocol = req.headers['x-forwarded-proto'] || req.protocol;
   const host = req.get('host');
-  const fullUrl = `${protocol}://${host}/${normalizedPath}`;
-  
+  const fullUrl = `${protocol}://${host}/uploads/${req.file.filename}`;
+
   res.json({ url: fullUrl });
 });
 
